@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6080" height="1090" viewBox="0 0 6080 1090">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#020711" flood-opacity="0.42"/>
+    </filter>
+    <style>
+      .board { fill:#E8EDF4; }
+      .screen { fill:#07111F; stroke:#AAB6C7; stroke-width:1; }
+      .top { fill:#0A1627; }
+      .rail { fill:#091525; }
+      .panel { fill:#0C192B; stroke:#23344D; stroke-width:1; }
+      .panel2 { fill:#101F34; stroke:#2A3D58; stroke-width:1; }
+      .line { stroke:#23344D; stroke-width:1; }
+      .line2 { stroke:#334A69; stroke-width:1; }
+      .title { fill:#EAF1FA; font-family:'IBM Plex Sans',sans-serif; font-size:20px; font-weight:600; }
+      .h2 { fill:#EAF1FA; font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:600; }
+      .body { fill:#C7D3E3; font-family:'IBM Plex Sans',sans-serif; font-size:13px; }
+      .label { fill:#8FA2BC; font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:.3px; }
+      .tiny { fill:#8296B2; font-family:'IBM Plex Sans',sans-serif; font-size:10px; }
+      .code { fill:#D8E4F2; font-family:'IBM Plex Mono',monospace; font-size:12px; }
+      .code-sm { fill:#B9CAE0; font-family:'IBM Plex Mono',monospace; font-size:10px; }
+      .blue { fill:#4C8DFF; }
+      .green { fill:#2BD576; }
+      .amber { fill:#F6B94A; }
+      .red { fill:#FF6577; }
+      .cyan { fill:#38C7E8; }
+      .purple { fill:#9A7CFF; }
+      .chip { fill:#132844; stroke:#31527A; stroke-width:1; }
+      .button { fill:#4C8DFF; }
+      .button-dark { fill:#13243C; stroke:#315079; stroke-width:1; }
+      .selected { fill:#132B4A; }
+      .selected-stroke { stroke:#4C8DFF; stroke-width:1.5; }
+      .danger-bg { fill:#2A1E19; stroke:#6B4A25; stroke-width:1; }
+      .success-bg { fill:#102A27; stroke:#27594A; stroke-width:1; }
+      .grid-a { fill:#0C192B; }
+      .grid-b { fill:#0A1728; }
+      .grid-head { fill:#11233B; }
+      .screen-label { fill:#172337; font-family:'IBM Plex Sans',sans-serif; font-size:18px; font-weight:600; }
+    </style>
+  </defs>
+  <rect class="board" width="6080" height="1090"/>
+
+  <!-- 01 Connection Hub -->
+  <text class="screen-label" x="40" y="44">01 · Connection Hub</text>
+  <g id="screen-connection-hub" transform="translate(40 70)" filter="url(#shadow)">
+    <rect class="screen" width="1440" height="960" rx="12"/>
+    <rect class="top" width="1440" height="58" rx="12"/>
+    <rect class="top" y="46" width="1440" height="12"/>
+    <line class="line" y1="58" x2="1440" y2="58"/>
+    <circle cx="24" cy="29" r="6" fill="#FF6577"/><circle cx="44" cy="29" r="6" fill="#F6B94A"/><circle cx="64" cy="29" r="6" fill="#2BD576"/>
+    <rect x="93" y="14" width="30" height="30" rx="7" fill="#4C8DFF"/>
+    <path d="M102 22h12l4 4v10h-16zM106 28h8M106 32h8" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <text class="h2" x="136" y="35">DB Workbench</text>
+    <rect class="chip" x="1194" y="16" width="116" height="28" rx="14"/><circle class="green" cx="1212" cy="30" r="4"/><text class="label" x="1224" y="34">LOCAL ENGINE</text>
+    <circle cx="1352" cy="29" r="15" fill="#172943"/><text class="label" x="1344" y="33">JH</text>
+
+    <rect class="rail" x="0" y="58" width="248" height="902"/>
+    <line class="line" x1="248" y1="58" x2="248" y2="960"/>
+    <text class="label" x="20" y="94">WORKSPACE</text>
+    <rect class="selected" x="10" y="108" width="228" height="36" rx="6"/>
+    <path d="M24 119h13v14H24zM27 116h7v4" fill="none" stroke="#4C8DFF" stroke-width="1.5"/>
+    <text class="body" x="48" y="131" fill="#EAF1FA">Connections</text><text class="label" x="214" y="131">4</text>
+    <path d="M25 164h12M25 170h12M25 176h8" stroke="#8FA2BC" stroke-width="1.5"/>
+    <text class="body" x="48" y="174">Query history</text>
+    <path d="M24 200h14v13H24zM28 197h6v4" fill="none" stroke="#8FA2BC" stroke-width="1.5"/>
+    <text class="body" x="48" y="210">Saved queries</text>
+    <path d="M24 237h14v12H24zM27 233v4M35 233v4" fill="none" stroke="#8FA2BC" stroke-width="1.5"/>
+    <text class="body" x="48" y="246">Tasks</text>
+    <line class="line" x1="20" y1="278" x2="228" y2="278"/>
+    <text class="label" x="20" y="308">ENVIRONMENTS</text>
+    <circle class="green" cx="27" cy="333" r="4"/><text class="body" x="43" y="338">Local</text><text class="tiny" x="205" y="338">2</text>
+    <circle class="amber" cx="27" cy="365" r="4"/><text class="body" x="43" y="370">Staging</text><text class="tiny" x="205" y="370">1</text>
+    <circle class="red" cx="27" cy="397" r="4"/><text class="body" x="43" y="402">Production</text><text class="tiny" x="205" y="402">1</text>
+    <rect class="button-dark" x="18" y="892" width="212" height="38" rx="6"/><text class="body" x="72" y="916">Preferences</text><path d="M35 904l4-3 4 3v7l-4 3-4-3z" fill="none" stroke="#8FA2BC"/>
+
+    <text class="title" x="286" y="104">Connections</text>
+    <text class="body" x="286" y="128">Create, organize, and safely access your database environments.</text>
+    <rect class="panel2" x="1020" y="83" width="212" height="36" rx="6"/><text class="body" x="1054" y="106">Search connections</text><circle cx="1038" cy="101" r="6" fill="none" stroke="#8FA2BC"/><line x1="1042" y1="106" x2="1047" y2="111" stroke="#8FA2BC"/>
+    <rect class="button" x="1246" y="83" width="154" height="36" rx="6"/><text x="1268" y="106" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#fff">＋ New connection</text>
+
+    <text class="label" x="286" y="174">PINNED</text>
+    <g transform="translate(286 190)">
+      <rect class="panel2 selected-stroke" width="342" height="174" rx="9"/>
+      <rect x="18" y="18" width="42" height="42" rx="8" fill="#143A69"/><text x="28" y="45" font-family="IBM Plex Mono" font-size="17" font-weight="600" fill="#61A6FF">PG</text>
+      <circle class="green" cx="316" cy="27" r="5"/>
+      <text class="h2" x="76" y="34">Analytics · Local</text><text class="tiny" x="76" y="54">PostgreSQL 17.2</text>
+      <text class="label" x="18" y="88">HOST</text><text class="code-sm" x="18" y="108">localhost:5432</text>
+      <text class="label" x="176" y="88">DATABASE</text><text class="code-sm" x="176" y="108">analytics</text>
+      <line class="line2" x1="18" y1="130" x2="324" y2="130"/>
+      <text class="tiny" x="18" y="154">Connected 4 min ago</text><text class="body" x="256" y="156" fill="#78A9FF">Open →</text>
+    </g>
+    <g transform="translate(646 190)">
+      <rect class="panel" width="342" height="174" rx="9"/>
+      <rect x="18" y="18" width="42" height="42" rx="8" fill="#183349"/><text x="24" y="45" font-family="IBM Plex Mono" font-size="16" font-weight="600" fill="#48C6D8">SQL</text>
+      <circle class="amber" cx="316" cy="27" r="5"/>
+      <text class="h2" x="76" y="34">Orders · Staging</text><text class="tiny" x="76" y="54">SQL Server 2025</text>
+      <text class="label" x="18" y="88">HOST</text><text class="code-sm" x="18" y="108">stg-sql.internal:1433</text>
+      <text class="label" x="220" y="88">DATABASE</text><text class="code-sm" x="220" y="108">orders</text>
+      <line class="line2" x1="18" y1="130" x2="324" y2="130"/>
+      <text class="tiny" x="18" y="154">Last used yesterday</text><text class="body" x="256" y="156" fill="#78A9FF">Open →</text>
+    </g>
+    <g transform="translate(1006 190)">
+      <rect class="panel" width="394" height="174" rx="9"/>
+      <rect x="18" y="18" width="42" height="42" rx="8" fill="#372B16"/><text x="28" y="45" font-family="IBM Plex Mono" font-size="17" font-weight="600" fill="#F6B94A">MY</text>
+      <circle class="red" cx="368" cy="27" r="5"/>
+      <text class="h2" x="76" y="34">Commerce · Production</text><text class="tiny" x="76" y="54">MySQL 8.4</text>
+      <rect class="danger-bg" x="18" y="77" width="358" height="38" rx="6"/><path d="M31 88l7 13H24z" fill="#F6B94A"/><text class="tiny" x="46" y="99" fill="#F7D188">Read-only guardrail enabled</text>
+      <line class="line2" x1="18" y1="130" x2="376" y2="130"/>
+      <text class="tiny" x="18" y="154">Requires confirmation</text><text class="body" x="308" y="156" fill="#78A9FF">Open →</text>
+    </g>
+
+    <text class="label" x="286" y="408">ALL CONNECTIONS</text>
+    <rect class="panel" x="286" y="424" width="1114" height="286" rx="9"/>
+    <rect class="grid-head" x="287" y="425" width="1112" height="38" rx="8"/>
+    <text class="label" x="314" y="449">NAME</text><text class="label" x="620" y="449">TYPE</text><text class="label" x="800" y="449">HOST</text><text class="label" x="1058" y="449">ENVIRONMENT</text><text class="label" x="1262" y="449">STATUS</text>
+    <g class="body">
+      <text x="314" y="494">Inventory sandbox</text><text x="620" y="494">SQLite</text><text class="code-sm" x="800" y="494">~/db/inventory.db</text><text x="1058" y="494">Local</text><circle class="green" cx="1274" cy="489" r="4"/><text x="1288" y="494">Ready</text>
+      <text x="314" y="548">Customer 360</text><text x="620" y="548">PostgreSQL</text><text class="code-sm" x="800" y="548">dev-pg.internal</text><text x="1058" y="548">Development</text><circle class="green" cx="1274" cy="543" r="4"/><text x="1288" y="548">Ready</text>
+      <text x="314" y="602">Billing replica</text><text x="620" y="602">MariaDB</text><text class="code-sm" x="800" y="602">billing-ro.internal</text><text x="1058" y="602">Production</text><circle class="red" cx="1274" cy="597" r="4"/><text x="1288" y="602">Locked</text>
+      <text x="314" y="656">Warehouse</text><text x="620" y="656">SQL Server</text><text class="code-sm" x="800" y="656">warehouse.internal</text><text x="1058" y="656">Staging</text><circle class="amber" cx="1274" cy="651" r="4"/><text x="1288" y="656">SSH off</text>
+    </g>
+    <line class="line" x1="286" y1="517" x2="1400" y2="517"/><line class="line" x1="286" y1="571" x2="1400" y2="571"/><line class="line" x1="286" y1="625" x2="1400" y2="625"/>
+
+    <rect class="panel" x="286" y="734" width="710" height="190" rx="9"/>
+    <text class="h2" x="312" y="766">Recent activity</text>
+    <circle class="green" cx="319" cy="799" r="5"/><text class="body" x="340" y="804">Connected to Analytics · Local</text><text class="tiny" x="836" y="804">4m</text>
+    <circle class="blue" cx="319" cy="843" r="5"/><text class="body" x="340" y="848">Exported 248 rows from customer_summary</text><text class="tiny" x="836" y="848">1h</text>
+    <circle class="amber" cx="319" cy="887" r="5"/><text class="body" x="340" y="892">Production write blocked by Safe Mode</text><text class="tiny" x="836" y="892">2h</text>
+    <rect class="panel" x="1014" y="734" width="386" height="190" rx="9"/>
+    <text class="h2" x="1040" y="766">Driver health</text>
+    <text class="body" x="1040" y="804">4 installed</text><text class="green" x="1325" y="804" font-family="IBM Plex Sans" font-size="12">Up to date</text>
+    <rect x="1040" y="826" width="334" height="7" rx="4" fill="#162943"/><rect x="1040" y="826" width="334" height="7" rx="4" fill="#2BD576"/>
+    <text class="tiny" x="1040" y="864">PostgreSQL · MySQL · SQLite · SQL Server</text>
+    <text class="body" x="1040" y="902" fill="#78A9FF">Manage drivers →</text>
+  </g>
+
+  <!-- 02 Query Workspace -->
+  <text class="screen-label" x="1560" y="44">02 · SQL Editor &amp; Results</text>
+  <g id="screen-query-workspace" transform="translate(1560 70)" filter="url(#shadow)">
+    <rect class="screen" width="1440" height="960" rx="12"/>
+    <rect class="top" width="1440" height="58" rx="12"/><rect class="top" y="46" width="1440" height="12"/><line class="line" y1="58" x2="1440" y2="58"/>
+    <circle cx="24" cy="29" r="6" fill="#FF6577"/><circle cx="44" cy="29" r="6" fill="#F6B94A"/><circle cx="64" cy="29" r="6" fill="#2BD576"/>
+    <rect x="93" y="14" width="30" height="30" rx="7" fill="#4C8DFF"/><path d="M102 22h12l4 4v10h-16zM106 28h8M106 32h8" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <text class="h2" x="136" y="35">DB Workbench</text><text class="tiny" x="218" y="34">/</text><text class="body" x="232" y="35">Analytics · Local</text><circle class="green" cx="365" cy="29" r="4"/>
+    <rect class="button-dark" x="1130" y="15" width="122" height="28" rx="5"/><text class="tiny" x="1150" y="33">Safe mode: ON</text>
+    <rect class="chip" x="1264" y="15" width="94" height="28" rx="14"/><text class="label" x="1283" y="33">AUTOCOMMIT</text>
+    <circle cx="1394" cy="29" r="15" fill="#172943"/><text class="label" x="1386" y="33">JH</text>
+
+    <rect class="rail" y="58" width="286" height="878"/><line class="line" x1="286" y1="58" x2="286" y2="936"/>
+    <rect class="panel2" x="14" y="74" width="258" height="34" rx="6"/><circle cx="31" cy="91" r="6" fill="none" stroke="#8FA2BC"/><line x1="35" y1="96" x2="40" y2="101" stroke="#8FA2BC"/><text class="body" x="50" y="96">Filter objects</text>
+    <text class="label" x="18" y="138">ANALYTICS</text><text class="tiny" x="246" y="138">⌘R</text>
+    <text class="body" x="20" y="170">⌄  ◈ public</text>
+    <text class="body" x="40" y="201">⌄  ▦ Tables</text>
+    <rect class="selected" x="34" y="214" width="238" height="30" rx="5"/><text class="body" x="58" y="234" fill="#EAF1FA">▦ customer</text><text class="tiny" x="230" y="234">42k</text>
+    <text class="body" x="58" y="267">▦ order</text><text class="tiny" x="230" y="267">186k</text>
+    <text class="body" x="58" y="299">▦ order_item</text><text class="tiny" x="230" y="299">504k</text>
+    <text class="body" x="58" y="331">▦ product</text><text class="tiny" x="230" y="331">2.8k</text>
+    <text class="body" x="40" y="365">›  ◫ Views</text><text class="body" x="40" y="397">›  ƒ Functions</text><text class="body" x="40" y="429">›  ⌁ Sequences</text>
+    <line class="line" x1="14" y1="458" x2="272" y2="458"/>
+    <text class="label" x="18" y="488">CUSTOMER</text>
+    <text class="code-sm" x="20" y="518">id</text><text class="tiny" x="162" y="518">uuid</text><text class="amber" x="246" y="518" font-size="10">PK</text>
+    <text class="code-sm" x="20" y="548">email</text><text class="tiny" x="162" y="548">varchar</text>
+    <text class="code-sm" x="20" y="578">full_name</text><text class="tiny" x="162" y="578">varchar</text>
+    <text class="code-sm" x="20" y="608">segment</text><text class="tiny" x="162" y="608">varchar</text>
+    <text class="code-sm" x="20" y="638">created_at</text><text class="tiny" x="162" y="638">timestamp</text>
+
+    <rect class="panel2" x="286" y="58" width="1154" height="44"/>
+    <rect class="selected" x="298" y="65" width="214" height="37" rx="5"/><circle class="blue" cx="316" cy="83" r="4"/><text class="body" x="330" y="88" fill="#EAF1FA">customer-summary.sql</text><text class="tiny" x="492" y="87">×</text>
+    <text class="body" x="532" y="88">Untitled query</text><text class="tiny" x="646" y="87">×</text><text class="body" x="680" y="88">＋</text>
+    <rect class="button" x="1210" y="68" width="86" height="27" rx="5"/><path d="M1225 76l9 6-9 6z" fill="#fff"/><text x="1242" y="86" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#fff">Run</text>
+    <rect class="button-dark" x="1305" y="68" width="60" height="27" rx="5"/><text class="tiny" x="1321" y="85">Stop</text><text class="tiny" x="1378" y="86">⋮</text>
+
+    <rect x="286" y="102" width="1154" height="342" fill="#091525"/>
+    <rect x="286" y="102" width="54" height="342" fill="#081321"/>
+    <g class="code-sm" text-anchor="end"><text x="324" y="137">1</text><text x="324" y="159">2</text><text x="324" y="181">3</text><text x="324" y="203">4</text><text x="324" y="225">5</text><text x="324" y="247">6</text><text x="324" y="269">7</text><text x="324" y="291">8</text><text x="324" y="313">9</text><text x="324" y="335">10</text><text x="324" y="357">11</text></g>
+    <g font-family="IBM Plex Mono" font-size="12">
+      <text x="356" y="137" fill="#C792EA">SELECT</text><text x="409" y="137" fill="#D8E4F2">c.id, c.full_name, c.segment,</text>
+      <text x="380" y="159" fill="#D8E4F2">COUNT(o.id)</text><text x="472" y="159" fill="#C792EA">AS</text><text x="494" y="159" fill="#D8E4F2">orders,</text>
+      <text x="380" y="181" fill="#82AAFF">SUM</text><text x="408" y="181" fill="#D8E4F2">(o.total_amount)</text><text x="546" y="181" fill="#C792EA">AS</text><text x="568" y="181" fill="#D8E4F2">lifetime_value</text>
+      <text x="356" y="203" fill="#C792EA">FROM</text><text x="398" y="203" fill="#D8E4F2">customer c</text>
+      <text x="356" y="225" fill="#C792EA">LEFT JOIN</text><text x="430" y="225" fill="#D8E4F2">orders o</text><text x="503" y="225" fill="#C792EA">ON</text><text x="526" y="225" fill="#D8E4F2">o.customer_id = c.id</text>
+      <text x="356" y="247" fill="#C792EA">WHERE</text><text x="405" y="247" fill="#D8E4F2">c.created_at &gt;=</text><text x="531" y="247" fill="#89DDFF">:cohort_start</text>
+      <text x="356" y="269" fill="#C792EA">GROUP BY</text><text x="430" y="269" fill="#D8E4F2">c.id, c.full_name, c.segment</text>
+      <text x="356" y="291" fill="#C792EA">HAVING</text><text x="412" y="291" fill="#82AAFF">COUNT</text><text x="454" y="291" fill="#D8E4F2">(o.id) &gt; 0</text>
+      <text x="356" y="313" fill="#C792EA">ORDER BY</text><text x="430" y="313" fill="#D8E4F2">lifetime_value</text><text x="557" y="313" fill="#C792EA">DESC</text>
+      <text x="356" y="335" fill="#C792EA">LIMIT</text><text x="405" y="335" fill="#F78C6C">250</text><text x="432" y="335" fill="#8FA2BC">;</text>
+    </g>
+    <rect x="353" y="349" width="1068" height="33" rx="4" fill="#0E2037"/><text class="tiny" x="365" y="370">cohort_start</text><rect class="panel2" x="467" y="355" width="132" height="22" rx="4"/><text class="code-sm" x="478" y="370">2026-01-01</text>
+    <line class="line2" x1="286" y1="444" x2="1440" y2="444"/>
+
+    <rect class="panel2" x="286" y="444" width="1154" height="42"/>
+    <rect class="selected" x="298" y="452" width="88" height="34" rx="5"/><text class="body" x="317" y="474" fill="#EAF1FA">Results</text>
+    <text class="body" x="408" y="474">Messages</text><text class="body" x="504" y="474">Query plan</text>
+    <text class="tiny" x="1125" y="472">248 rows · 84 ms</text><text class="body" x="1272" y="474">Export</text><text class="body" x="1333" y="474">⋮</text>
+    <rect class="grid-head" x="286" y="486" width="1154" height="38"/>
+    <text class="label" x="306" y="510">#</text><text class="label" x="350" y="510">ID</text><text class="label" x="542" y="510">FULL_NAME</text><text class="label" x="800" y="510">SEGMENT</text><text class="label" x="980" y="510">ORDERS</text><text class="label" x="1132" y="510">LIFETIME_VALUE</text>
+    <g class="code-sm">
+      <rect class="grid-a" x="286" y="524" width="1154" height="42"/><text x="306" y="550">1</text><text x="350" y="550">9be40c2d</text><text x="542" y="550">Alice Morgan</text><text x="800" y="550">Enterprise</text><text x="980" y="550">38</text><text x="1132" y="550">$184,290.00</text>
+      <rect class="grid-b" x="286" y="566" width="1154" height="42"/><text x="306" y="592">2</text><text x="350" y="592">e2c1876a</text><text x="542" y="592">Northstar Labs</text><text x="800" y="592">Growth</text><text x="980" y="592">61</text><text x="1132" y="592">$143,118.50</text>
+      <rect class="grid-a" x="286" y="608" width="1154" height="42"/><text x="306" y="634">3</text><text x="350" y="634">40db32fd</text><text x="542" y="634">Riley Chen</text><text x="800" y="634">Enterprise</text><text x="980" y="634">22</text><text x="1132" y="634">$128,744.20</text>
+      <rect class="grid-b" x="286" y="650" width="1154" height="42"/><text x="306" y="676">4</text><text x="350" y="676">113caff8</text><text x="542" y="676">Wayfinder Co.</text><text x="800" y="676">Mid-market</text><text x="980" y="676">44</text><text x="1132" y="676">$102,008.00</text>
+      <rect class="grid-a" x="286" y="692" width="1154" height="42"/><text x="306" y="718">5</text><text x="350" y="718">a95d06ee</text><text x="542" y="718">Sam Ortiz</text><text x="800" y="718">Growth</text><text x="980" y="718">29</text><text x="1132" y="718">$88,531.75</text>
+      <rect class="grid-b" x="286" y="734" width="1154" height="42"/><text x="306" y="760">6</text><text x="350" y="760">d071ef14</text><text x="542" y="760">Mina Patel</text><text x="800" y="760">SMB</text><text x="980" y="760">17</text><text x="1132" y="760">$72,224.00</text>
+    </g>
+    <g class="line"><line x1="338" y1="486" x2="338" y2="776"/><line x1="526" y1="486" x2="526" y2="776"/><line x1="784" y1="486" x2="784" y2="776"/><line x1="964" y1="486" x2="964" y2="776"/><line x1="1116" y1="486" x2="1116" y2="776"/></g>
+    <rect class="panel" x="306" y="802" width="1114" height="108" rx="7"/><text class="label" x="326" y="830">QUERY INSIGHTS</text><rect class="success-bg" x="326" y="844" width="336" height="42" rx="6"/><text class="green" x="344" y="869" font-family="IBM Plex Sans" font-size="12">✓ Index usage healthy</text><text class="tiny" x="690" y="869">Planning 3 ms · Execution 81 ms</text><text class="body" x="1275" y="869" fill="#78A9FF">View plan →</text>
+    <rect y="936" width="1440" height="24" fill="#0B1B30"/><text class="tiny" x="18" y="952">PostgreSQL 17.2</text><text class="tiny" x="160" y="952">UTF-8</text><text class="tiny" x="236" y="952">Txn: idle</text><circle class="green" cx="1330" cy="948" r="4"/><text class="tiny" x="1342" y="952">Connected</text>
+  </g>
+
+  <!-- 03 Table Data Editor -->
+  <text class="screen-label" x="3080" y="44">03 · Table Data Editor</text>
+  <g id="screen-table-editor" transform="translate(3080 70)" filter="url(#shadow)">
+    <rect class="screen" width="1440" height="960" rx="12"/>
+    <rect class="top" width="1440" height="58" rx="12"/><rect class="top" y="46" width="1440" height="12"/><line class="line" y1="58" x2="1440" y2="58"/>
+    <circle cx="24" cy="29" r="6" fill="#FF6577"/><circle cx="44" cy="29" r="6" fill="#F6B94A"/><circle cx="64" cy="29" r="6" fill="#2BD576"/>
+    <rect x="93" y="14" width="30" height="30" rx="7" fill="#4C8DFF"/><text x="136" y="35" class="h2">DB Workbench</text><text class="tiny" x="218" y="34">/</text><text class="body" x="232" y="35">Commerce · Production</text><circle class="red" cx="402" cy="29" r="4"/>
+    <rect class="danger-bg" x="1064" y="14" width="190" height="30" rx="6"/><path d="M1080 22l6 11h-12z" fill="#F6B94A"/><text class="tiny" x="1094" y="33" fill="#F7D188">PRODUCTION · SAFE MODE</text>
+    <circle cx="1394" cy="29" r="15" fill="#172943"/><text class="label" x="1386" y="33">JH</text>
+
+    <rect class="rail" y="58" width="252" height="878"/><line class="line" x1="252" y1="58" x2="252" y2="936"/>
+    <rect class="panel2" x="14" y="74" width="224" height="34" rx="6"/><text class="body" x="44" y="96">Filter objects</text><circle cx="29" cy="91" r="6" fill="none" stroke="#8FA2BC"/>
+    <text class="label" x="18" y="140">COMMERCE</text><text class="body" x="20" y="172">⌄  ◈ public</text><text class="body" x="40" y="204">⌄  ▦ Tables</text>
+    <rect class="selected" x="34" y="218" width="204" height="30" rx="5"/><text class="body" x="58" y="238" fill="#EAF1FA">▦ product</text>
+    <text class="body" x="58" y="272">▦ category</text><text class="body" x="58" y="304">▦ inventory</text><text class="body" x="58" y="336">▦ price_rule</text><text class="body" x="40" y="370">›  ◫ Views</text>
+    <line class="line" x1="14" y1="402" x2="238" y2="402"/><text class="label" x="18" y="434">PRODUCT COLUMNS</text>
+    <text class="code-sm" x="20" y="464">id</text><text class="tiny" x="154" y="464">uuid · PK</text><text class="code-sm" x="20" y="494">sku</text><text class="tiny" x="154" y="494">varchar</text><text class="code-sm" x="20" y="524">name</text><text class="tiny" x="154" y="524">varchar</text><text class="code-sm" x="20" y="554">price</text><text class="tiny" x="154" y="554">numeric</text><text class="code-sm" x="20" y="584">status</text><text class="tiny" x="154" y="584">varchar</text><text class="code-sm" x="20" y="614">updated_at</text><text class="tiny" x="154" y="614">timestamp</text>
+
+    <rect class="panel2" x="252" y="58" width="1188" height="48"/>
+    <text class="title" x="278" y="89">public.product</text><rect class="chip" x="442" y="70" width="78" height="25" rx="13"/><text class="label" x="460" y="86">42,814</text>
+    <rect class="button-dark" x="1006" y="68" width="94" height="30" rx="5"/><text class="body" x="1028" y="88">Revert</text>
+    <rect class="button" x="1110" y="68" width="128" height="30" rx="5"/><text x="1134" y="88" font-family="IBM Plex Sans" font-size="12" font-weight="600" fill="#fff">Review &amp; save</text>
+    <rect class="button-dark" x="1248" y="68" width="80" height="30" rx="5"/><text class="body" x="1267" y="88">Export</text><text class="body" x="1350" y="88">⋮</text>
+    <rect class="danger-bg" x="274" y="124" width="1144" height="48" rx="7"/><path d="M294 137l8 15h-16z" fill="#F6B94A"/><text class="body" x="318" y="145" fill="#F7D188">Safe Mode is blocking direct writes to Production.</text><text class="tiny" x="318" y="162">Changes remain staged until you review SQL and confirm the target.</text><text class="body" x="1262" y="153" fill="#F7D188">Configure</text>
+    <rect class="panel2" x="274" y="190" width="1144" height="42" rx="7"/>
+    <rect class="button-dark" x="286" y="197" width="84" height="28" rx="5"/><text class="tiny" x="304" y="215">＋ Add row</text><rect class="button-dark" x="380" y="197" width="94" height="28" rx="5"/><text class="tiny" x="397" y="215">Duplicate</text><rect class="button-dark" x="484" y="197" width="82" height="28" rx="5"/><text class="tiny" x="505" y="215">Delete</text>
+    <rect class="panel" x="1016" y="197" width="246" height="28" rx="5"/><text class="tiny" x="1032" y="215">Filter: status = 'active'</text><text class="tiny" x="1280" y="215">Columns  ▾</text>
+    <rect class="grid-head" x="274" y="248" width="1144" height="40" rx="7"/>
+    <text class="label" x="292" y="272">□</text><text class="label" x="326" y="272">SKU</text><text class="label" x="478" y="272">NAME</text><text class="label" x="776" y="272">PRICE</text><text class="label" x="916" y="272">STATUS</text><text class="label" x="1082" y="272">UPDATED_AT</text><text class="label" x="1338" y="272">…</text>
+    <g class="code-sm">
+      <rect class="grid-a" x="274" y="288" width="1144" height="46"/><text x="292" y="316">□</text><text x="326" y="316">LMP-001</text><text x="478" y="316">Arc Desk Lamp</text><text x="776" y="316">89.00</text><text class="green" x="916" y="316">● active</text><text x="1082" y="316">2026-08-04 09:32</text>
+      <rect x="274" y="334" width="1144" height="46" fill="#10243A"/><rect x="774" y="335" width="140" height="44" fill="#123056" stroke="#4C8DFF"/><text x="292" y="362">□</text><text x="326" y="362">CHR-204</text><text x="478" y="362">Lumen Task Chair</text><text x="786" y="362" fill="#EAF1FA">429.00</text><text class="green" x="916" y="362">● active</text><text x="1082" y="362">2026-08-04 09:31</text><circle class="blue" cx="1400" cy="356" r="4"/>
+      <rect class="grid-a" x="274" y="380" width="1144" height="46"/><text x="292" y="408">□</text><text x="326" y="408">DSK-778</text><text x="478" y="408">Rise Standing Desk</text><text x="776" y="408">899.00</text><text class="green" x="916" y="408">● active</text><text x="1082" y="408">2026-08-04 08:10</text>
+      <rect x="274" y="426" width="1144" height="46" fill="#1B211F"/><text x="292" y="454">□</text><text x="326" y="454">SFA-440</text><text x="478" y="454">Morrow Modular Sofa</text><text x="776" y="454">1899.00</text><text class="amber" x="916" y="454">● draft</text><text x="1082" y="454">2026-08-03 17:42</text><circle class="amber" cx="1400" cy="448" r="4"/>
+      <rect class="grid-a" x="274" y="472" width="1144" height="46"/><text x="292" y="500">□</text><text x="326" y="500">TBL-913</text><text x="478" y="500">Hearth Dining Table</text><text x="776" y="500">1249.00</text><text class="green" x="916" y="500">● active</text><text x="1082" y="500">2026-08-03 15:06</text>
+      <rect class="grid-b" x="274" y="518" width="1144" height="46"/><text x="292" y="546">□</text><text x="326" y="546">RUG-116</text><text x="478" y="546">Tidal Wool Rug</text><text x="776" y="546">319.00</text><text class="red" x="916" y="546">● archived</text><text x="1082" y="546">2026-08-02 12:18</text>
+      <rect class="grid-a" x="274" y="564" width="1144" height="46"/><text x="292" y="592">□</text><text x="326" y="592">SHE-660</text><text x="478" y="592">Trace Wall Shelf</text><text x="776" y="592">149.00</text><text class="green" x="916" y="592">● active</text><text x="1082" y="592">2026-08-01 11:02</text>
+    </g>
+    <g class="line"><line x1="316" y1="248" x2="316" y2="610"/><line x1="462" y1="248" x2="462" y2="610"/><line x1="760" y1="248" x2="760" y2="610"/><line x1="900" y1="248" x2="900" y2="610"/><line x1="1066" y1="248" x2="1066" y2="610"/><line x1="1322" y1="248" x2="1322" y2="610"/></g>
+
+    <rect class="panel2" x="252" y="632" width="1188" height="44"/><rect class="selected" x="266" y="640" width="130" height="36" rx="5"/><text class="body" x="286" y="663" fill="#EAF1FA">Staged changes</text><rect class="chip" x="401" y="646" width="28" height="22" rx="11"/><text class="tiny" x="411" y="661">2</text><text class="body" x="452" y="663">Row details</text><text class="body" x="548" y="663">Constraints</text><text class="body" x="648" y="663">Indexes</text>
+    <rect class="panel" x="274" y="696" width="720" height="214" rx="8"/>
+    <text class="label" x="294" y="724">GENERATED SQL PREVIEW</text>
+    <text x="294" y="754" font-family="IBM Plex Mono" font-size="11" fill="#C792EA">BEGIN;</text>
+    <text x="294" y="780" font-family="IBM Plex Mono" font-size="11" fill="#C792EA">UPDATE</text><text x="344" y="780" class="code-sm"> public.product</text>
+    <text x="294" y="806" font-family="IBM Plex Mono" font-size="11" fill="#C792EA">SET</text><text x="321" y="806" class="code-sm"> price = 429.00</text>
+    <text x="294" y="832" font-family="IBM Plex Mono" font-size="11" fill="#C792EA">WHERE</text><text x="338" y="832" class="code-sm"> sku = 'CHR-204';</text>
+    <text x="294" y="862" font-family="IBM Plex Mono" font-size="11" fill="#C792EA">UPDATE</text><text x="344" y="862" class="code-sm"> public.product SET status = 'draft'</text>
+    <text x="294" y="888" font-family="IBM Plex Mono" font-size="11" fill="#C792EA">WHERE</text><text x="338" y="888" class="code-sm"> sku = 'SFA-440';</text>
+    <rect class="panel" x="1012" y="696" width="406" height="214" rx="8"/>
+    <text class="h2" x="1034" y="726">Review checklist</text>
+    <circle class="green" cx="1040" cy="758" r="6"/><text class="body" x="1058" y="763">2 rows affected</text>
+    <circle class="green" cx="1040" cy="792" r="6"/><text class="body" x="1058" y="797">Primary-key predicates present</text>
+    <circle class="green" cx="1040" cy="826" r="6"/><text class="body" x="1058" y="831">Transaction wrapper enabled</text>
+    <circle class="amber" cx="1040" cy="860" r="6"/><text class="body" x="1058" y="865">Production confirmation required</text>
+    <rect class="button" x="1240" y="872" width="154" height="28" rx="5"/><text x="1260" y="891" font-family="IBM Plex Sans" font-size="11" font-weight="600" fill="#fff">Open review dialog</text>
+    <rect y="936" width="1440" height="24" fill="#0B1B30"/><text class="tiny" x="18" y="952">MySQL 8.4</text><text class="tiny" x="126" y="952">Read-only session</text><text class="tiny" x="1330" y="952">7 / 42,814</text>
+  </g>
+
+  <!-- 04 Schema & ER Diagram -->
+  <text class="screen-label" x="4600" y="44">04 · Schema Explorer &amp; ER Diagram</text>
+  <g id="screen-schema-erd" transform="translate(4600 70)" filter="url(#shadow)">
+    <rect class="screen" width="1440" height="960" rx="12"/>
+    <rect class="top" width="1440" height="58" rx="12"/><rect class="top" y="46" width="1440" height="12"/><line class="line" y1="58" x2="1440" y2="58"/>
+    <circle cx="24" cy="29" r="6" fill="#FF6577"/><circle cx="44" cy="29" r="6" fill="#F6B94A"/><circle cx="64" cy="29" r="6" fill="#2BD576"/>
+    <rect x="93" y="14" width="30" height="30" rx="7" fill="#4C8DFF"/><text x="136" y="35" class="h2">DB Workbench</text><text class="tiny" x="218" y="34">/</text><text class="body" x="232" y="35">Analytics · Local</text><circle class="green" cx="365" cy="29" r="4"/>
+    <rect class="button-dark" x="1134" y="15" width="92" height="28" rx="5"/><text class="tiny" x="1153" y="33">Auto layout</text><rect class="button-dark" x="1238" y="15" width="90" height="28" rx="5"/><text class="tiny" x="1260" y="33">Export</text><text class="body" x="1350" y="35">⋮</text><circle cx="1394" cy="29" r="15" fill="#172943"/><text class="label" x="1386" y="33">JH</text>
+
+    <rect class="rail" y="58" width="268" height="878"/><line class="line" x1="268" y1="58" x2="268" y2="936"/>
+    <rect class="panel2" x="14" y="74" width="240" height="34" rx="6"/><text class="body" x="44" y="96">Search schema</text><circle cx="29" cy="91" r="6" fill="none" stroke="#8FA2BC"/>
+    <text class="label" x="18" y="140">ANALYTICS</text><text class="body" x="20" y="172">⌄  ◈ public</text><text class="body" x="40" y="204">⌄  ▦ Tables</text>
+    <rect class="selected" x="34" y="216" width="220" height="30" rx="5"/><text class="body" x="58" y="236" fill="#EAF1FA">▦ customer</text><rect class="chip" x="204" y="221" width="38" height="20" rx="10"/><text class="tiny" x="215" y="235">ON</text>
+    <text class="body" x="58" y="270">▦ order</text><text class="body" x="58" y="302">▦ order_item</text><text class="body" x="58" y="334">▦ product</text><text class="body" x="58" y="366">▦ category</text><text class="body" x="58" y="398">▦ address</text>
+    <line class="line" x1="14" y1="430" x2="254" y2="430"/><text class="label" x="18" y="462">DISPLAY</text>
+    <text class="body" x="20" y="494">☑ Columns</text><text class="body" x="20" y="526">☑ Data types</text><text class="body" x="20" y="558">☑ Keys</text><text class="body" x="20" y="590">☐ Indexes</text><text class="body" x="20" y="622">☐ Row estimates</text>
+    <line class="line" x1="14" y1="654" x2="254" y2="654"/><text class="label" x="18" y="686">LEGEND</text><circle class="amber" cx="27" cy="714" r="5"/><text class="body" x="44" y="719">Primary key</text><circle class="blue" cx="27" cy="746" r="5"/><text class="body" x="44" y="751">Foreign key</text><circle class="green" cx="27" cy="778" r="5"/><text class="body" x="44" y="783">Unique</text>
+
+    <rect class="panel2" x="268" y="58" width="1172" height="46"/>
+    <rect class="selected" x="282" y="66" width="162" height="38" rx="5"/><text class="body" x="304" y="90" fill="#EAF1FA">Commerce domain</text><text class="body" x="466" y="90">＋ New diagram</text>
+    <rect class="chip" x="1040" y="68" width="100" height="28" rx="14"/><text class="label" x="1062" y="86">6 TABLES</text><rect class="button-dark" x="1152" y="68" width="84" height="28" rx="5"/><text class="tiny" x="1171" y="86">Fit view</text><rect class="button-dark" x="1248" y="68" width="112" height="28" rx="5"/><text class="tiny" x="1268" y="86">＋ Add table</text>
+
+    <rect x="268" y="104" width="1172" height="832" fill="#081524"/>
+    <g opacity="0.28" stroke="#27405F" stroke-width="1"><path d="M268 152h1172M268 200h1172M268 248h1172M268 296h1172M268 344h1172M268 392h1172M268 440h1172M268 488h1172M268 536h1172M268 584h1172M268 632h1172M268 680h1172M268 728h1172M268 776h1172M268 824h1172M268 872h1172"/><path d="M316 104v832M364 104v832M412 104v832M460 104v832M508 104v832M556 104v832M604 104v832M652 104v832M700 104v832M748 104v832M796 104v832M844 104v832M892 104v832M940 104v832M988 104v832M1036 104v832M1084 104v832M1132 104v832M1180 104v832M1228 104v832M1276 104v832M1324 104v832M1372 104v832"/></g>
+    <!-- relations -->
+    <g fill="none" stroke="#4C8DFF" stroke-width="2"><path d="M592 356H688V315H790"/><path d="M1010 360h82v-92h74"/><path d="M1010 404h136v180h-50"/><path d="M592 400H654v300h134"/><path d="M1008 642h74v160h84"/><path d="M1010 315h156"/></g>
+    <g fill="#4C8DFF"><circle cx="592" cy="356" r="4"/><circle cx="790" cy="315" r="4"/><circle cx="1010" cy="360" r="4"/><circle cx="1166" cy="268" r="4"/><circle cx="1010" cy="404" r="4"/><circle cx="1096" cy="584" r="4"/><circle cx="592" cy="400" r="4"/><circle cx="788" cy="700" r="4"/></g>
+    <!-- customer -->
+    <g transform="translate(330 202)">
+      <rect class="panel2 selected-stroke" width="262" height="236" rx="8"/>
+      <rect x="0" y="0" width="262" height="42" rx="8" fill="#15345A"/><rect x="0" y="34" width="262" height="8" fill="#15345A"/><text class="h2" x="16" y="26">customer</text><text class="tiny" x="212" y="26">42k rows</text>
+      <text class="amber" x="16" y="68" font-family="IBM Plex Mono" font-size="10">PK</text><text class="code-sm" x="44" y="68">id</text><text class="tiny" x="186" y="68">uuid</text>
+      <text class="green" x="16" y="98" font-family="IBM Plex Mono" font-size="10">UQ</text><text class="code-sm" x="44" y="98">email</text><text class="tiny" x="174" y="98">varchar</text>
+      <text class="code-sm" x="44" y="128">full_name</text><text class="tiny" x="174" y="128">varchar</text>
+      <text class="code-sm" x="44" y="158">segment</text><text class="tiny" x="174" y="158">varchar</text>
+      <text class="code-sm" x="44" y="188">created_at</text><text class="tiny" x="170" y="188">timestamp</text>
+      <line class="line" x1="14" y1="210" x2="248" y2="210"/><text class="tiny" x="16" y="228">3 relations</text>
+    </g>
+    <!-- order -->
+    <g transform="translate(790 218)">
+      <rect class="panel2" width="220" height="232" rx="8"/><rect x="0" y="0" width="220" height="42" rx="8" fill="#142D4C"/><rect x="0" y="34" width="220" height="8" fill="#142D4C"/><text class="h2" x="16" y="26">order</text>
+      <text class="amber" x="16" y="68" font-family="IBM Plex Mono" font-size="10">PK</text><text class="code-sm" x="44" y="68">id</text><text class="tiny" x="168" y="68">uuid</text>
+      <text class="blue" x="16" y="98" font-family="IBM Plex Mono" font-size="10">FK</text><text class="code-sm" x="44" y="98">customer_id</text><text class="tiny" x="168" y="98">uuid</text>
+      <text class="code-sm" x="44" y="128">status</text><text class="tiny" x="154" y="128">varchar</text>
+      <text class="code-sm" x="44" y="158">total_amount</text><text class="tiny" x="154" y="158">numeric</text>
+      <text class="code-sm" x="44" y="188">created_at</text><text class="tiny" x="150" y="188">timestamp</text>
+    </g>
+    <!-- order item -->
+    <g transform="translate(790 526)">
+      <rect class="panel2" width="218" height="226" rx="8"/><rect x="0" y="0" width="218" height="42" rx="8" fill="#142D4C"/><rect x="0" y="34" width="218" height="8" fill="#142D4C"/><text class="h2" x="16" y="26">order_item</text>
+      <text class="amber" x="16" y="68" font-family="IBM Plex Mono" font-size="10">PK</text><text class="code-sm" x="44" y="68">id</text><text class="tiny" x="166" y="68">uuid</text>
+      <text class="blue" x="16" y="98" font-family="IBM Plex Mono" font-size="10">FK</text><text class="code-sm" x="44" y="98">order_id</text><text class="tiny" x="166" y="98">uuid</text>
+      <text class="blue" x="16" y="128" font-family="IBM Plex Mono" font-size="10">FK</text><text class="code-sm" x="44" y="128">product_id</text><text class="tiny" x="166" y="128">uuid</text>
+      <text class="code-sm" x="44" y="158">quantity</text><text class="tiny" x="158" y="158">int</text>
+      <text class="code-sm" x="44" y="188">unit_price</text><text class="tiny" x="154" y="188">numeric</text>
+    </g>
+    <!-- address -->
+    <g transform="translate(342 612)">
+      <rect class="panel2" width="250" height="196" rx="8"/><rect x="0" y="0" width="250" height="42" rx="8" fill="#142D4C"/><rect x="0" y="34" width="250" height="8" fill="#142D4C"/><text class="h2" x="16" y="26">address</text>
+      <text class="amber" x="16" y="68" font-family="IBM Plex Mono" font-size="10">PK</text><text class="code-sm" x="44" y="68">id</text><text class="tiny" x="196" y="68">uuid</text>
+      <text class="blue" x="16" y="98" font-family="IBM Plex Mono" font-size="10">FK</text><text class="code-sm" x="44" y="98">customer_id</text><text class="tiny" x="196" y="98">uuid</text>
+      <text class="code-sm" x="44" y="128">city</text><text class="tiny" x="184" y="128">varchar</text>
+      <text class="code-sm" x="44" y="158">country</text><text class="tiny" x="184" y="158">char(2)</text>
+    </g>
+    <!-- product -->
+    <g transform="translate(1166 192)">
+      <rect class="panel2" width="236" height="240" rx="8"/><rect x="0" y="0" width="236" height="42" rx="8" fill="#173047"/><rect x="0" y="34" width="236" height="8" fill="#173047"/><text class="h2" x="16" y="26">product</text>
+      <text class="amber" x="16" y="68" font-family="IBM Plex Mono" font-size="10">PK</text><text class="code-sm" x="44" y="68">id</text><text class="tiny" x="184" y="68">uuid</text>
+      <text class="green" x="16" y="98" font-family="IBM Plex Mono" font-size="10">UQ</text><text class="code-sm" x="44" y="98">sku</text><text class="tiny" x="172" y="98">varchar</text>
+      <text class="blue" x="16" y="128" font-family="IBM Plex Mono" font-size="10">FK</text><text class="code-sm" x="44" y="128">category_id</text><text class="tiny" x="184" y="128">uuid</text>
+      <text class="code-sm" x="44" y="158">name</text><text class="tiny" x="172" y="158">varchar</text>
+      <text class="code-sm" x="44" y="188">price</text><text class="tiny" x="168" y="188">numeric</text>
+      <text class="code-sm" x="44" y="218">status</text><text class="tiny" x="172" y="218">varchar</text>
+    </g>
+    <!-- category -->
+    <g transform="translate(1166 548)">
+      <rect class="panel2" width="224" height="176" rx="8"/><rect x="0" y="0" width="224" height="42" rx="8" fill="#173047"/><rect x="0" y="34" width="224" height="8" fill="#173047"/><text class="h2" x="16" y="26">category</text>
+      <text class="amber" x="16" y="68" font-family="IBM Plex Mono" font-size="10">PK</text><text class="code-sm" x="44" y="68">id</text><text class="tiny" x="172" y="68">uuid</text>
+      <text class="code-sm" x="44" y="98">name</text><text class="tiny" x="160" y="98">varchar</text>
+      <text class="code-sm" x="44" y="128">slug</text><text class="tiny" x="160" y="128">varchar</text>
+    </g>
+    <rect class="panel2" x="292" y="872" width="174" height="42" rx="7"/><text class="tiny" x="310" y="898">−</text><rect x="330" y="887" width="96" height="6" rx="3" fill="#243B59"/><rect x="330" y="887" width="54" height="6" rx="3" fill="#4C8DFF"/><text class="tiny" x="446" y="898">＋</text>
+    <rect class="panel2" x="1250" y="858" width="164" height="58" rx="7"/><rect x="1260" y="868" width="144" height="38" rx="4" fill="#0A1828"/><rect x="1270" y="874" width="28" height="18" rx="2" fill="#15345A"/><rect x="1320" y="878" width="23" height="18" rx="2" fill="#142D4C"/><rect x="1364" y="872" width="30" height="22" rx="2" fill="#173047"/>
+    <rect y="936" width="1440" height="24" fill="#0B1B30"/><text class="tiny" x="18" y="952">6 tables · 8 relations</text><text class="tiny" x="1270" y="952">Zoom 82%</text><circle class="green" cx="1370" cy="948" r="4"/><text class="tiny" x="1382" y="952">Synced</text>
+  </g>
+</svg>
