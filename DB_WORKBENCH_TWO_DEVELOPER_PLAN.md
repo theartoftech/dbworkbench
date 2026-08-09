@@ -6,6 +6,7 @@ Detailed work-package criteria: [DB Workbench Phase and Sprint Execution Plan](D
 Team: Dan Secrest — Frontend Developer; Jeff Haynes — Backend Developer  
 Delivery order: DB Workbench Web first, DB Workbench Desktop second  
 Program baseline: 34 weeks Web plus 16 weeks Desktop, approximately 50 weeks  
+Security model: [DB Workbench Security Threat Model](SECURITY_THREAT_MODEL.md)
 Kubernetes deployment target: Existing infrastructure that also hosts CPQ
 Lab database target: Existing Test PostgreSQL database
 
@@ -42,6 +43,8 @@ The detailed `D*` and `C*` sprints remain the authoritative acceptance backlog. 
 - Backend unit/contract/integration/security tests and the 90% engine/server coverage gate.
 - Docker images, Compose stacks, GitHub Actions backend/container jobs, lab deployment automation, and Kubernetes manifests.
 - Deployment of the DB Workbench web container to the shared lab Kubernetes infrastructure and connectivity to the designated Test PostgreSQL database.
+- Admin-only pilot access, Spring Security authentication/authorization, server-side SQL safety, SSRF controls, secret handling, audit, image hardening, and security release evidence.
+- Secure Test PostgreSQL fixture contract; Jeff owns the backend seed/connection boundary and Dan owns population of the approved CPQ-derived schema/data scenarios.
 
 ### Joint ownership
 
@@ -180,6 +183,51 @@ The lab is a deployment and PostgreSQL connectivity target, not DB Workbench's g
 | `deploy-lab.yml` | Protected main/tag/manual dispatch | Existing authorized deployment path; optional restricted runner | Jeff |
 | `lab-smoke.yml` | After lab deployment | Existing authorized deployment path; optional restricted runner | Jeff |
 
+## 6. Security, TDD, development environment, and deployment operating rules
+
+### Admin-only access gate
+
+The initial Web pilot is deny-by-default and admin-only. Dan's UI guard is a user experience control; Jeff's Spring Boot/Java server is the authority.
+
+- Require an approved OIDC group/claim such as `db-workbench-admin` for the application shell, REST endpoints, WebSockets, exports, connection diagnostics, and administrative functions.
+- Return `401` for unauthenticated protected requests and `403` for authenticated non-admin requests without revealing database, connection, tenant, or capability details.
+- Keep only minimal liveness/readiness endpoints unauthenticated; never expose topology, version, database names, metrics, configuration, or stack traces.
+- Test expired sessions, revoked sessions, malformed claims, missing IdP keys, role changes, direct API calls, WebSocket handshakes, and static bootstrap access.
+- Do not add a local-authentication bypass or client-controlled admin flag. Lower roles require a future capability matrix and explicit release decision.
+
+### SQL injection and hostile-data rule
+
+Dan adds UI SQL checks for immediate feedback and obvious unsafe submissions. These checks are deliberately advisory from a security perspective. Spring Boot/Java and the Kotlin engine parse/classify again, use prepared statements and parameter binding, validate identifiers against metadata allowlists, and reject unsafe or ambiguous statements. No user-controlled text is concatenated into executable SQL.
+
+The contract suite includes quotes, comments, stacked statements, encoding, Unicode confusables, identifier injection, JSON operators, second-order saved queries, oversized values, and hostile database content. UI component tests, API tests, engine tests, adapter integration tests, and browser E2E all exercise the cases.
+
+### TDD agreement
+
+- Jeff uses red-green-refactor for Spring Boot/Java and Kotlin backend stories: write a failing contract, authorization, SQL-safety, migration, adapter, cleanup, or redaction test first; implement the smallest behavior; then refactor.
+- Server/engine code must meet the 90% coverage gate; authorization, SQL safety, secrets, and redaction branches require 100% coverage.
+- Dan uses test-first state-machine, route-guard, input-check, accessibility, and recovery tests for security-sensitive UI behavior. Pure visual changes may use component/visual review without strict red-green-refactor.
+- A sprint is incomplete until negative cases and security evidence are linked in the sprint report.
+
+### Minimum development environment
+
+| Capability | Minimum | Recommended |
+|---|---|---|
+| Laptop | 4 physical cores, 8 GB RAM, 20 GB free SSD | 8 cores, 16 GB RAM, 40 GB free SSD |
+| OS | Windows 11 or macOS 14+ | Current supported patch level |
+| Web backend | Project-approved LTS JDK, Maven Wrapper, Spring Boot packaged JAR | IDE, local PostgreSQL, Docker Desktop |
+| Frontend | Project-approved Node LTS, package manager, modern browser | Storybook, Playwright, accessibility tooling |
+| Database | Local PostgreSQL or GitHub service container | Disposable CPQ-derived fixture copy |
+| Security | Full-disk encryption, OS updates, screen lock, no secrets in source/build args | Separate development identity and endpoint protection |
+
+Docker is optional for ordinary local Web development: `java -jar` can run the Spring Boot backend against a loopback-only PostgreSQL instance. Dan can use GitHub-hosted containers for integration without lab access.
+
+### Required build/deploy scripts
+
+- `scripts/build-test-image.sh` builds a commit-SHA-tagged Web image, uses pinned bases, emits an SBOM, runs dependency/image/secret scans, and never accepts credentials as build arguments.
+- `scripts/deploy-test.sh` supports dry-run, validates the Kubernetes context/namespace/database target, deploys only immutable tested images, waits for health, runs Test PostgreSQL smoke checks, captures redacted diagnostics, and rolls back on failure.
+- Both scripts are idempotent, fail fast, namespace-scoped, covered by shell/script tests, and callable from protected GitHub Actions workflows.
+- Lab deployment uses a dedicated DB Workbench namespace/service account and cannot read or mutate CPQ resources.
+
 ## 6. Two-developer web-first sprint schedule
 
 All program sprints are two weeks. Detailed acceptance tests from the referenced `D*` and `C*` work packages still apply.
@@ -224,6 +272,7 @@ Mapped work packages: remaining `C0.1` and the UI portion of `C1.1`
 
 - Document the lab Kubernetes deployment inputs: DB Workbench namespace, image registry, ingress, service, configuration, and Test PostgreSQL endpoint.
 - Implement OIDC/BFF session proof, secure cookie policy, and organization/workspace contracts.
+- Enforce the initial `db-workbench-admin` group/claim at the Spring Boot boundary and add 401/403 tests for every protected route family.
 - Create initial tenant-scoped control-store migrations and negative isolation tests.
 - Create the initial Kubernetes deployment manifest and a dedicated Test PostgreSQL connection configuration.
 
@@ -233,6 +282,7 @@ Mapped work packages: remaining `C0.1` and the UI portion of `C1.1`
 - The web container starts in the DB Workbench lab namespace with no dependency on CPQ application services.
 - Manipulating tenant identifiers cannot access another workspace.
 - The deployment identity cannot read or modify CPQ application resources.
+- Anonymous and authenticated non-admin requests cannot load the app or invoke protected REST/WebSocket routes; only minimal health probes are public.
 
 ### Sprint W2 — Identity, workspace roles, and shared navigation
 
@@ -266,6 +316,7 @@ Mapped work packages: `D2.1`, `D2.2`, and `C2.1`
 #### Dan Secrest tasks
 
 - Build the web Connection Hub, profile/connection forms, test diagnostics, environment indicators, grants summary, and connector-health details.
+- Add UI SQL safety feedback for obvious injection/dangerous-statement patterns without treating the UI check as the authorization boundary.
 - Implement loading, empty, partial health, denied, expired secret, connector offline, and version-incompatible states.
 - Add keyboard, accessibility, component, and browser tests matching the POC.
 - Consume adapter capability fixtures without vendor-specific UI guessing.
@@ -276,6 +327,7 @@ Mapped work packages: `D2.1`, `D2.2`, and `C2.1`
 - Implement Kubernetes Secrets provider and shared connection definitions without credential retrieval through the control API.
 - Complete PostgreSQL connection/metadata adapter behavior and staged Test Connection diagnostics.
 - Add GitHub-hosted PostgreSQL integration containers and a lab Test PostgreSQL smoke test.
+- Add SSRF protections for connection profiles: private-route allowlists, metadata/loopback/link-local denial, DNS-rebinding resistance, scheme restrictions, and redirect controls.
 
 #### Joint acceptance
 
@@ -299,6 +351,7 @@ Mapped work packages: `C2.2` and backend portions of `D3.2`
 
 - Implement query leases, isolated workers, lifecycle, cancellation, cleanup, resource budgets, network policy, and fair scheduling.
 - Implement authenticated query start/event stream/cancel endpoints.
+- Re-parse/classify every submitted query server-side, enforce prepared statements/parameter binding and identifier allowlists, and add injection regression tests before implementation changes merge.
 - Enforce CPU, memory, time, row, byte, connection, user, and workspace limits.
 - Add worker crash, slow-consumer, disconnect, cancellation-race, quota, and noisy-neighbor tests to GitHub-hosted CI.
 
@@ -575,6 +628,7 @@ Mapped work packages: `C5.1` and `C5.2`
 - Complete OCI image, SBOM, scan, Kubernetes/Helm deployment, configuration, and readiness/liveness probes.
 - Implement GitHub `build-images` plus the authorized `deploy-lab` and `lab-smoke` path.
 - Configure namespace-scoped deployment access and the dedicated Test PostgreSQL credential.
+- Implement and test `scripts/build-test-image.sh` and `scripts/deploy-test.sh` with commit-SHA image tags, dry-run, health waits, smoke checks, redacted diagnostics, and rollback.
 - Deploy the immutable image and run readiness, API health, Test Connection, metadata browse, query, and controlled-write smoke tests.
 
 #### Joint acceptance
@@ -599,6 +653,7 @@ Mapped work packages: `C6.1` and `C6.2`
 
 - Run the complete GitHub-hosted backend, contract, integration, security, and supported-database suites.
 - Deploy the final web image to Kubernetes and verify the Test PostgreSQL workflow.
+- Execute Dan's approved CPQ-derived Test PostgreSQL fixture scenarios for images, JSON, large strings, binary values, wide rows, malformed values, streaming, export, and controlled editing.
 - Complete deployment, configuration, identity, networking, Secrets, privacy, security, and troubleshooting documentation.
 - Publish the final image, manifests, compatibility statement, and test evidence.
 
@@ -816,6 +871,10 @@ Dan can complete the frontend portion when:
 | GitHub-hosted runner resources are insufficient | Keep PR suites focused; use a separate developer-controlled test environment for heavyweight database or concurrency suites. |
 | Deployment credentials expose the shared cluster | Use protected promotion, namespace-scoped RBAC, immutable images, and no CPQ Secret or workload access. |
 | Lab expectations expand into CPQ testing | Keep the lab acceptance suite limited to DB Workbench deployment health and the designated Test PostgreSQL workflow. |
+| Non-admin user reaches the application or API | Enforce the admin group/claim in Spring Boot for every protected route and test anonymous/non-admin 401/403 paths. |
+| UI SQL check is bypassed | Treat UI checks as advisory; repeat parsing, policy, parameter binding, and identifier validation in Spring Boot and Kotlin engines. |
+| CPQ-derived fixture leaks sensitive data | Sanitize before population, keep secrets out of Git, use a dedicated credential, and version only manifests/scenario identifiers. |
+| Lab deployment is manual or drifts | Use idempotent SHA-pinned build/deploy scripts with dry-run, health checks, smoke tests, redacted diagnostics, and rollback. |
 | Web-first UI forks from Desktop later | Shared renderer and platform interfaces are required from W0; Electron must consume shared packages. |
 | Two developers create integration batches | Two-day integration window every sprint and contract changes merge before implementation. |
 | Jeff becomes the bottleneck | Frontend mocks, stable contracts, generated clients, and independent CI allow frontend progress without lab/backend access. |
