@@ -5,6 +5,7 @@ Product name: **DB Workbench**
 Working directory: `DB Workbench` (legacy project folder name)  
 Target surfaces: **DB Workbench Desktop** for Windows 11 and macOS 14+, and **DB Workbench Cloud** for modern desktop browsers  
 Figma POC: [DB Workbench — Desktop Product Mockups](https://www.figma.com/design/0lVWYMXmyh885F2pZycq0B)
+Security model: [DB Workbench Security Threat Model](SECURITY_THREAT_MODEL.md)
 
 ## 1. Product definition
 
@@ -768,3 +769,102 @@ A build may be promoted to its v1 channel only when all shared gates and the rel
 9. Implement organization/workspace identity and negative cross-tenant tests before exposing any Cloud data endpoint.
 10. Add the protected image-promotion and bounded post-deployment smoke path; keep load and resilience testing outside the shared lab.
 11. Turn the POC palette and spacing into shared production Light/Dark tokens and reusable components for Desktop and Web.
+
+## 18. Security architecture review and required updates
+
+The original plan had strong database-safety and isolation goals, but it did not make the initial access boundary, UI/API authorization relationship, fixture-data governance, local development baseline, or repeatable lab deployment automation sufficiently explicit. These are now release-blocking plan requirements.
+
+### 18.1 Initial access boundary: administrator-only pilot
+
+The initial Web pilot is closed by default. Only users mapped from an approved OIDC group/claim such as `db-workbench-admin` may load the application or use its REST/WebSocket services. The authorization decision is made by Spring Boot/Java on the server, not by React route guards.
+
+- Anonymous requests receive `401` for application/API routes.
+- Authenticated users without the administrator entitlement receive `403` and no application data, connection metadata, schema metadata, or capability details.
+- The same decision applies to REST, WebSockets, exports, query streams, administrative routes, static application bootstrapping when protected, and connection diagnostics.
+- Liveness/readiness endpoints are the only unauthenticated endpoints, and they return no topology, version, database, secret, metrics, stack trace, or configuration detail.
+- Role, group, issuer, audience, session age, key rotation, and revocation are validated server-side. Missing identity-provider data fails closed.
+- There is no local-authentication bypass, default admin account, hidden route, or client-controlled `isAdmin` flag.
+- Lower roles may be added later only through an explicit capability matrix, endpoint tests, and a release decision; they are not implicitly enabled by the current role model.
+
+### 18.2 SQL injection and hostile input controls
+
+The UI must perform SQL safety checks because it is the first place the user receives feedback, but UI checks are not a security boundary. A malicious client can bypass React entirely. Spring Boot/Java and Kotlin/JVM engines remain authoritative.
+
+- React checks and classifies obvious injection/dangerous-statement patterns, displays warnings, and blocks clearly invalid submissions before network calls.
+- Spring Boot/Java API and Kotlin Desktop engine parse/classify submitted SQL again, apply Safe Mode and role/policy decisions, and reject unsupported or ambiguous forms.
+- Values use prepared statements/parameter binding. Identifiers, object names, sort fields, pagination clauses, and generated DML use validated metadata tokens or allowlists.
+- No backend code concatenates untrusted strings into executable SQL. Raw SQL is preserved only as a controlled, explicitly governed execution path.
+- Saved queries, imported SQL, URL parameters, clipboard text, JSON fields, and admin-provided policies are treated as untrusted on every replay.
+- Injection tests cover UI, API, engine, adapters, and browser E2E with quotes, comments, stacked statements, encoding, Unicode confusables, identifier injection, JSON operators, second-order saved queries, and oversized inputs.
+- Rendered database content is inert: HTML/SVG/URLs, formulas, terminal controls, image metadata, and JSON cannot execute code or alter navigation.
+
+### 18.3 CPQ-derived Test PostgreSQL fixture strategy
+
+The designated Test PostgreSQL database should use an approved copy of the CPQ schema and test data because it exercises realistic images, JSON documents, large strings, binary values, wide rows, nulls, Unicode, and edge-case relationships. It is a test fixture, not a CPQ integration dependency.
+
+- Dan owns population and scenario coverage; Jeff owns the fixture connection contract, access controls, seed/restore procedure, and backend test hooks.
+- The fixture source must be sanitized and approved before use. Credentials, tokens, secrets, personal/customer data, and production exports are prohibited.
+- Store a versioned schema/data manifest and deterministic scenario identifiers, not uncontrolled database dumps in Git.
+- Use a dedicated Test PostgreSQL credential with least privilege, bounded write scope, expiration/rotation, and no CPQ application or CPQ Secret access.
+- Add scenarios for image/BLOB preview and export, JSON query/filter/edit, large-value streaming, wide rows, malformed encodings, nulls, Unicode, formula-like strings, pagination, cancellation, and memory limits.
+- The lab smoke suite remains bounded. Large-result, fuzz, concurrency, resilience, and failure-injection tests run against disposable GitHub-hosted or developer-controlled databases.
+
+### 18.4 TDD and security Definition of Done
+
+Backend work follows red-green-refactor. Each Spring Boot/Java or Kotlin story starts with a failing test that expresses the contract, authorization invariant, error code, or safety decision before production implementation is merged.
+
+- Contract, authorization, SQL-safety, secret-resolution, redaction, migration, cleanup, and adapter tests are written before implementation.
+- Server and engine code maintains at least 90% line/statement coverage; authorization, SQL safety, secret handling, and redaction controls require 100% branch coverage.
+- Add mutation/property/fuzz tests for parsers, classifiers, identifier validators, query limits, and serialization where the risk justifies it.
+- UI work is not required to follow strict red-green-refactor for every visual change, but security-sensitive route guards, state machines, input checks, accessibility behavior, and recovery flows are test-first.
+- A story is incomplete until tests pass in local and GitHub CI, negative cases are demonstrated, and the sprint evidence links the relevant security checks.
+
+### 18.5 Minimum development environment
+
+The application must remain usable on ordinary development laptops. Docker is optional for local Web development because Spring Boot can run from a packaged JAR against local PostgreSQL; GitHub-hosted containers remain available for Dan's integration scenarios.
+
+| Capability | Minimum | Recommended |
+|---|---|---|
+| Operating system | Windows 11 or macOS 14+ | Current supported OS patch level |
+| CPU | 4 physical cores | 8 physical cores |
+| Memory | 8 GB RAM | 16 GB RAM |
+| Disk | 20 GB free SSD space | 40 GB free SSD space |
+| Backend | Project-approved LTS JDK, Maven Wrapper, Spring Boot JAR execution | IDE support, local PostgreSQL, Docker Desktop |
+| Frontend | Project-approved Node LTS, package manager, modern Chromium/Firefox/Safari browser | Storybook, Playwright browsers, accessibility tooling |
+| Database | Local PostgreSQL or GitHub service container | PostgreSQL plus a disposable CPQ-derived fixture copy |
+| Security baseline | Full-disk encryption, OS updates, screen lock, Git, no credentials in source or build args | Endpoint protection and separate development identity |
+
+Local defaults bind services to loopback, use a disposable database and test credentials, disable production connectors, and run with the admin test identity only. A developer may run `java -jar` for the Spring Boot Web backend without running Kubernetes.
+
+### 18.6 Container build and lab deployment automation
+
+Create two scripts and use them both locally and from protected GitHub workflows:
+
+- `scripts/build-test-image.sh`: builds the Web image from the current commit, uses a pinned base image, emits an SBOM, runs vulnerability and secret scans, tags the image with the commit SHA, and never passes credentials through Docker build arguments.
+- `scripts/deploy-test.sh`: supports `--dry-run`, applies the immutable image to the DB Workbench test namespace, injects only approved runtime configuration/Secrets, waits on readiness and dependency health, runs the bounded Test PostgreSQL smoke suite, captures redacted logs/diagnostics, and supports a tested rollback to the previous image.
+
+Both scripts must be idempotent, fail fast, validate required tools and context, reject a non-test namespace or database target, and return non-zero on failed health or smoke checks. The lab deployment identity is namespace-scoped and cannot read CPQ resources. GitHub Actions builds and scans the image; the authorized lab path deploys that already-tested artifact.
+
+### 18.7 Security gaps now closed by the plan
+
+| Gap | Required update | Priority |
+|---|---|---:|
+| App/API exposure was not explicitly deny-by-default | Admin group/claim gate, server-side enforcement, 401/403 matrix, protected health details | P0 |
+| UI SQL checks could be mistaken for sufficient protection | UI advisory checks plus authoritative Spring Boot/Kotlin parsing, parameter binding, and allowlists | P0 |
+| SSRF from user-managed connection profiles was under-specified | Private-route allowlists, metadata/loopback/link-local denial, DNS-rebinding and redirect tests | P0 |
+| Realistic CPQ-derived data was not part of the fixture contract | Sanitized CPQ schema/data manifest owned by Dan with large-value/media/JSON scenarios | P1 |
+| Backend TDD was stated but not operationalized | Red-green-refactor, negative-first tests, coverage gates, mutation/fuzz cases, sprint evidence | P0 |
+| Local developer requirements were missing | Laptop baseline, JAR workflow, local PostgreSQL, Docker optional, secure defaults | P1 |
+| Lab deployment was described but not reproducible | Build/deploy scripts, immutable SHA tags, scans, namespace checks, smoke tests, rollback | P0 |
+| Supply-chain and runtime hardening needed concrete evidence | Pinned actions, SBOM/provenance, scanning, non-root/read-only images, RBAC/network policies | P1 |
+| Data rendering/export threats needed explicit coverage | Inert rendering, formula/XSS/URL controls, redaction, bounded exports and result handling | P1 |
+
+### 18.8 Security release gates
+
+- No anonymous or non-admin user can load the Web app or invoke protected REST/WebSocket routes.
+- All role, session, endpoint, stream, export, and admin negative tests pass with zero authorization bypasses.
+- UI and backend SQL injection suites pass; no unsafe string-built SQL path remains in release code.
+- SSRF, XSS, CSRF, CORS, clickjacking, token-storage, secret-redaction, and dependency/image-supply-chain suites pass.
+- Test PostgreSQL fixture scenarios pass for large images, JSON, binary values, large strings, malformed/hostile values, streaming, export, and controlled editing.
+- `build-test-image.sh` and `deploy-test.sh` pass dry-run, clean deployment, smoke, failure, and rollback tests.
+- The threat model is current, security evidence is linked in the release report, and zero critical/high security findings remain.

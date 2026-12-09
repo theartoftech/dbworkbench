@@ -4,6 +4,7 @@ Status: Proposed execution baseline
 Parent plan: [DB Workbench Development Plan](DB_WORKBENCH_DEVELOPMENT_PLAN.md)  
 Two-developer order and ownership: [DB Workbench Two-Developer, Web-First Execution Plan](DB_WORKBENCH_TWO_DEVELOPER_PLAN.md)  
 Product surfaces: DB Workbench Desktop and DB Workbench Cloud  
+Security model: [DB Workbench Security Threat Model](SECURITY_THREAT_MODEL.md)
 Web automated-test environment: GitHub Actions with service containers and Docker Compose
 Kubernetes deployment target: Existing shared lab infrastructure with designated Test PostgreSQL database
 
@@ -455,6 +456,7 @@ Duration: 2 weeks
 #### Acceptance criteria
 
 - Login, callback, session rotation, logout, expiration, and administrator termination pass in the GitHub-hosted integration environment using the approved test identity configuration.
+- Only the approved `db-workbench-admin` group/claim can load the application or invoke protected REST/WebSocket routes; anonymous and authenticated non-admin matrices return the correct 401/403 response.
 - Provider tokens are absent from browser storage and application URLs.
 - Changing path, query, header, body, WebSocket, or cache-key tenant identifiers cannot access another organization/workspace.
 - Removed members cannot start new operations within 30 seconds and active sessions follow the documented revocation policy.
@@ -545,6 +547,7 @@ Duration: 2 weeks
 - Package the shared React renderer as the Cloud SPA with Cloud-specific routing and session handling.
 - Build organization/workspace context, shared Connection Hub, granted-connection list, environment policy indicators, and connector health summaries.
 - Implement authenticated browser-to-BFF query start, ordered event streaming, backpressure, cancellation, deadline, reconnect status, and terminal cleanup.
+- Add UI SQL injection/dangerous-statement checks for early feedback while keeping the backend parser, policy, parameter binding, and identifier validation authoritative.
 - Reuse shared SQL editor, result grid, error taxonomy, adapter capabilities, and Safe Mode presentation.
 - Add CSRF, origin, cookie, WebSocket/session binding, duplicate request, replay, and abandoned-browser tests.
 - Run connection, query, large result, cancellation, connector outage, and revocation E2E flows against GitHub-hosted PostgreSQL.
@@ -647,6 +650,7 @@ Duration: 2 weeks
 - Add DB Workbench metrics and diagnostics for authentication, API/query latency, pool usage, connection health, cancellation, and errors.
 - Add redacted structured logs and trace correlation without raw SQL or row data by default.
 - Build and test the image in GitHub Actions, then promote it through the existing authorized path to the DB Workbench lab namespace.
+- Implement and test `scripts/build-test-image.sh` and `scripts/deploy-test.sh` with immutable SHA tags, dry-run, health waits, Test PostgreSQL smoke checks, redacted diagnostics, and rollback.
 
 #### Acceptance criteria
 
@@ -680,6 +684,44 @@ Duration: 1 week
 - Smoke artifacts contain no database credential, raw SQL, or returned row data.
 - A lab outage does not block frontend work or GitHub-hosted CI; it only defers deployment smoke acceptance.
 - No acceptance criterion requires CPQ application access or testing.
+
+## 3.1 Cross-cutting security, TDD, fixtures, and environment gates
+
+These gates apply to every relevant Web, Desktop, backend, and deployment sprint; they are not optional polish work.
+
+### Access and API exposure
+
+- The initial pilot is admin-only through an approved OIDC group/claim such as `db-workbench-admin`.
+- Spring Boot/Java enforces authentication and authorization on every REST endpoint, WebSocket handshake, stream, export, connection diagnostic, and administration operation. React route guards do not grant access.
+- Anonymous requests return 401; authenticated non-admin users return 403 without application data or capability details. Only minimal liveness/readiness probes are public.
+- Add negative tests for missing identity, invalid audience/issuer, stale keys, expired/revoked sessions, malformed role claims, direct API calls, WebSocket origin/session mismatch, and role changes.
+
+### SQL injection and hostile data
+
+- Dan's UI checks catch obvious dangerous patterns and provide immediate feedback; they are explicitly not the security boundary.
+- Spring Boot/Java and Kotlin engines parse/classify again, use prepared statements/parameter binding, validate identifiers through metadata allowlists, and reject unsafe/ambiguous statements.
+- Run injection regression tests across UI, API, engine, adapters, and browser E2E for quotes, comments, stacked statements, encoding, Unicode confusables, identifier injection, JSON operators, second-order saved queries, and oversized values.
+- Render database content inert and test XSS, SVG/URL handling, formula injection, terminal controls, JSON, images, binary values, and copy/export behavior.
+
+### CPQ-derived Test PostgreSQL fixture
+
+- Dan populates an approved, sanitized CPQ-derived schema/data fixture; Jeff owns the secure seed/connection contract and access boundary.
+- Version schema/data manifests and scenario identifiers, not uncontrolled dumps or credentials.
+- Cover images/BLOBs, JSON documents, large strings, binary values, wide rows, nulls, Unicode, malformed values, large result streaming, pagination, export, controlled edits, and cancellation.
+- Use a dedicated least-privilege, rotatable Test PostgreSQL credential. Do not access CPQ application services, CPQ Secrets, or CPQ production data.
+
+### TDD and development baseline
+
+- Backend stories use red-green-refactor: failing contract/security test first, minimal implementation, then refactor.
+- Server/engine code must meet 90% line/statement coverage; authorization, SQL safety, secret, and redaction controls require 100% branch coverage.
+- UI security state machines, route guards, input checks, accessibility, and recovery flows are test-first; purely visual changes may use component/visual review.
+- Minimum laptop: 4 physical cores, 8 GB RAM, 20 GB free SSD, supported Windows/macOS, project-approved LTS JDK, Maven Wrapper, Node LTS, Git, and a modern browser. Docker is optional for local Web development because Spring Boot runs from a JAR against loopback PostgreSQL.
+
+### Build/deploy automation
+
+- `scripts/build-test-image.sh` builds the Web image from the commit SHA, scans dependencies/secrets/images, emits an SBOM, and never places credentials in build arguments.
+- `scripts/deploy-test.sh` supports dry-run, validates cluster/namespace/database target, deploys immutable artifacts, waits on health, runs Test PostgreSQL smoke checks, captures redacted diagnostics, and rolls back on failure.
+- Both scripts are idempotent, fail fast, namespace-scoped, tested in CI, and used by the protected lab deployment workflow.
 
 ## Phase C6 — Web release hardening
 
